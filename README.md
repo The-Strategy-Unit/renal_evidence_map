@@ -2,7 +2,7 @@
 
 ## About
 
-Evidence maps are a way to visually display the body of literature in a specific field in order to show gaps in evidence or study characteristics. 
+Evidence maps are a way to visually display the body of literature in a specific field in order to show gaps in evidence or study characteristics.
 
 This repository contains a Shiny app that allows interactive exploration of evidence that supports renal-services modelling.
 This work is part of the larger New Hospital Programme (NHP).
@@ -25,7 +25,7 @@ You need an authorised Posit Connect account to read data from the Strategy Unit
 Create an `.Renviron` in the project root containing values for the keys found in `.Renviron.example`.
 Ask a member of the Data Science team if you need assistance.
 
-To run the app for development purposes, source the contents of `dev/run_dev.R`.
+To run the app locally for development purposes, you can `devtools::load_all()` and `run_app()` from an R terminal.
 
 ### Deploy
 
@@ -58,7 +58,7 @@ sheet_names <- readxl::excel_sheets(file)[1:2]  # 'About this map' and 'Datashee
 sheets_list <- purrr::map(
   sheet_names,
   \(x) suppressMessages(readxl::read_xlsx(file, sheet = x))
-) |> 
+) |>
   purrr::set_names(sheet_names)
 
 # Write to pin with custom 'notes' metadata
